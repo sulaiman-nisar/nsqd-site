@@ -59,12 +59,23 @@ import { prefills } from "~/lib/whatsapp";
           preload="auto"
           poster="/images/hero/apc-hero-poster.jpg"
           aria-label="APC scale model, blueprint materializing into the fabricated piece"
-        >
-          <!-- Phones get a 480p cut (1.4 MB vs 4.4 MB). Browsers that ignore
-               `media` on <source> fall back to the first one they can play. -->
-          <source src="/videos/apc-hero-480.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/videos/apc-hero.mp4" type="video/mp4" />
-        </video>
+          data-src-sm="/videos/apc-hero-480.mp4"
+          data-src-lg="/videos/apc-hero.mp4"
+        ></video>
+        <!-- Pick ONE file before anything downloads: phones get the 480p cut
+             (1.4 MB vs 4.4 MB). Using <source media> made Chrome fetch both.
+             Reduced motion: no video at all, the poster img below shows.
+             No JS: the poster attribute shows. Inline so it re-runs on view
+             transitions. -->
+        <script is:inline>
+          (function () {
+            var v = document.querySelector(".hero-video");
+            if (!v || v.getAttribute("src")) return;
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            var small = matchMedia("(max-width: 767px)").matches;
+            v.src = small ? v.dataset.srcSm : v.dataset.srcLg;
+          })();
+        </script>
         <img
           class="hero-video-fallback absolute inset-0 w-full h-full object-cover"
           src="/images/hero/apc-hero-poster.jpg"

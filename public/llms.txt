@@ -57,7 +57,7 @@ Two buyer paths:
 
 - UAE and the wider GCC, from the Dubai workshop
 - Saudi Arabia, built in Dubai and delivered and installed in-Kingdom (Riyadh, Jeddah, Kingdom-wide) via ATA Carnet temporary import
-- South Africa, nationwide, from the Cape Town studio (B-BBEE Level 1 supplier)
+- South Africa, nationwide from the Cape Town studio, including Gauteng (Johannesburg and Pretoria) (B-BBEE Level 1 supplier)
 - UK and EU agencies producing events in the GCC, built locally in Dubai
 
 ## Where to find more
@@ -72,7 +72,7 @@ Two buyer paths:
 ## Markets
 
 - [Saudi Arabia](https://nsqd.co/saudi-arabia/): built in Dubai, delivered and installed in-Kingdom
-- [South Africa](https://nsqd.co/south-africa/): Cape Town studio, nationwide install
+- [South Africa](https://nsqd.co/south-africa/): Cape Town studio, installs across Gauteng and nationwide
 - [UK and EU agencies](https://nsqd.co/uk/): GCC production built locally in Dubai
 
 ## Case studies

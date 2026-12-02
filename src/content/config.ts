@@ -11,7 +11,25 @@ const work = defineCollection({
     // Optional meta description override. The default is built from
     // outcome + type, which can run past Bing's 160-char cap.
     description: z.string().optional(),
+    // Optional <title> override. Default: "{client}: {title}, bespoke
+    // fabrication by NSQD".
+    metaTitle: z.string().optional(),
     hero: z.string(),
+    // Optional vertical (9:16) reel. When set, the page header goes two
+    // column (intro text + click-to-play reel, hero image as its poster)
+    // instead of the full-width 16:9 hero image. src is a /public path.
+    reel: z
+      .object({
+        src: z.string(),
+        duration: z.string(),
+        // Optional 9:16 poster crop. Falls back to the hero image.
+        poster: z.string().optional(),
+      })
+      .optional(),
+    // Optional key-facts strip under the header.
+    facts: z
+      .array(z.object({ value: z.string(), label: z.string() }))
+      .optional(),
     // Optional grid-tile image for when the hero's framing doesn't suit the
     // 4:3 tile (e.g. a wide hero for a tall subject). Falls back to hero.
     tile: z.string().optional(),

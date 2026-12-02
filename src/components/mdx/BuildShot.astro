@@ -6,7 +6,7 @@ interface Props {
   src: string;
   alt?: string;
   caption?: string;
-  aspect?: "16/9" | "4/3" | "3/2" | "1/1" | "4/5" | "3/4" | "2/3" | "9/16";
+  aspect?: "16/9" | "4/3" | "3/2" | "1/1" | "4/5" | "3/4" | "2/3" | "9/16" | "7/15";
 }
 
 const { src, alt = "", caption, aspect = "16/9" } = Astro.props;
@@ -20,6 +20,8 @@ const aspectClass = {
   "3/4": "aspect-[3/4]",
   "2/3": "aspect-[2/3]",
   "9/16": "aspect-[9/16]",
+  // Full-height phone shot of a tall build, uncropped.
+  "7/15": "aspect-[7/15]",
 }[aspect];
 
 const image = resolveImage(src);

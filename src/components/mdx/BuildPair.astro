@@ -8,7 +8,7 @@ interface Props {
   leftAlt?: string;
   rightAlt?: string;
   caption?: string;
-  aspect?: "16/9" | "4/3" | "3/2" | "1/1" | "4/5" | "3/4" | "2/3" | "9/16";
+  aspect?: "16/9" | "4/3" | "3/2" | "1/1" | "4/5" | "3/4" | "2/3" | "9/16" | "7/15";
 }
 
 const { leftSrc, rightSrc, leftAlt = "", rightAlt = "", caption, aspect = "4/3" } = Astro.props;
@@ -26,6 +26,8 @@ const aspectClass = {
   "3/4": "aspect-[3/4]",
   "2/3": "aspect-[2/3]",
   "9/16": "aspect-[9/16]",
+  // Full-height phone shot of a tall build, uncropped.
+  "7/15": "aspect-[7/15]",
 }[aspect];
 
 // Each half of the pair: ~406px on desktop (half of the 832px case column).
@@ -34,7 +36,7 @@ const SIZES = "(min-width: 1024px) 406px, (min-width: 640px) 50vw, 100vw";
 
 {anyExists && (
   <figure class="my-10">
-    <div class="grid sm:grid-cols-2 gap-4 md:gap-5">
+    <div class:list={["grid gap-4 md:gap-5", aspect === "7/15" ? "grid-cols-2" : "sm:grid-cols-2"]}>
       {left && (
         <div class:list={["relative border border-edge overflow-hidden bg-[radial-gradient(circle_at_35%_35%,rgba(255,255,255,0.04),transparent_60%)]", aspectClass]}>
           <Image

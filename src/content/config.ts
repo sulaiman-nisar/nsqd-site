@@ -24,6 +24,8 @@ const work = defineCollection({
         duration: z.string(),
         // Optional 9:16 poster crop. Falls back to the hero image.
         poster: z.string().optional(),
+        // false for a silent cut (e.g. music not cleared for the web).
+        sound: z.boolean().default(true),
       })
       .optional(),
     // Optional key-facts strip under the header.

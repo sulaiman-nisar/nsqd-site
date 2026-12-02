@@ -13,15 +13,17 @@ interface Props {
   poster?: string;
   duration: string;
   label: string;
+  sound?: boolean;
 }
 
-const { src, poster, duration, label } = Astro.props;
+const { src, poster, duration, label, sound = true } = Astro.props;
 ---
 
 <div
   class="relative w-full aspect-[9/16] border border-edge bg-ink overflow-hidden group cursor-pointer"
   data-case-reel={src}
   data-case-reel-poster={poster}
+  data-case-reel-muted={sound ? undefined : ""}
 >
   {poster && (
     <img
@@ -37,7 +39,7 @@ const { src, poster, duration, label } = Astro.props;
   <button
     type="button"
     class="absolute inset-0 grid place-items-center w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun"
-    aria-label={`Play ${label}, ${duration}, with sound`}
+    aria-label={`Play ${label}, ${duration}${sound ? ", with sound" : ""}`}
   >
     <span class="grid place-items-center w-24 h-24 md:w-28 md:h-28 transition-transform duration-300 ease-punch group-hover:scale-110">
       <svg
@@ -59,7 +61,7 @@ const { src, poster, duration, label } = Astro.props;
   <div class="pointer-events-none absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-paper">
     <div>
       <div class="font-spec text-xs uppercase tracking-widest text-paper/70">Reel · {duration}</div>
-      <div class="mt-1 text-sm font-spec">Sound on</div>
+      <div class="mt-1 text-sm font-spec">{sound ? "Sound on" : "No sound"}</div>
     </div>
     <div class="font-spec text-xs uppercase tracking-widest text-paper/70">Tap to play</div>
   </div>
@@ -74,6 +76,7 @@ const { src, poster, duration, label } = Astro.props;
     video.controls = true;
     video.autoplay = true;
     video.playsInline = true;
+    video.muted = facade.dataset.caseReelMuted !== undefined;
     video.preload = "metadata";
     const poster = facade.dataset.caseReelPoster;
     if (poster) video.poster = poster;

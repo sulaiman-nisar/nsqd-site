@@ -1,5 +1,5 @@
 ---
-import { site } from "~/lib/site";
+import { site, type OfficeContact } from "~/lib/site";
 
 const year = new Date().getFullYear();
 ---
@@ -27,26 +27,33 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="grid gap-6">
-      <div>
-        <div class="eyebrow text-paper/70">Dubai</div>
-        <p class="mt-2 text-paper/90">{site.offices[0].address}</p>
-        <p class="mt-1">
-          <a href={`mailto:${site.emails.projects}`} class="text-paper hover:text-sun transition-colors">{site.emails.projects}</a>
-        </p>
-        <p class="mt-1">
-          <a href={`https://wa.me/${site.whatsapp.projects}`} target="_blank" rel="noopener" class="text-paper hover:text-sun transition-colors">+971 55 147 6222</a>
-        </p>
-      </div>
-      <div>
-        <div class="eyebrow text-paper/70">Cape Town</div>
-        <p class="mt-2 text-paper/90">{site.offices[1].address}</p>
-        <p class="mt-1">
-          <a href={`mailto:${site.emails.quotes}`} class="text-paper hover:text-sun transition-colors">{site.emails.quotes}</a>
-        </p>
-        <p class="mt-1">
-          <a href={`https://wa.me/${site.whatsapp.quotes}`} target="_blank" rel="noopener" class="text-paper hover:text-sun transition-colors">+971 50 275 3175</a>
-        </p>
-      </div>
+      {site.offices.map((office) => (
+        <div>
+          <div class="eyebrow text-paper/70">{office.city}</div>
+          <p class="mt-2 text-paper/90">{office.address}</p>
+          {(office.contacts as readonly OfficeContact[])
+            .filter((c) => c.email || c.phone)
+            .map((c) => (
+              <div class="mt-3">
+                <div class="font-spec text-xs uppercase tracking-widest text-mute">{c.name}</div>
+                {c.email && (
+                  <p class="mt-1">
+                    <a href={`mailto:${c.email}`} class="text-paper hover:text-sun transition-colors">{c.email}</a>
+                  </p>
+                )}
+                {c.phone && (
+                  <p class="mt-1">
+                    {c.wa ? (
+                      <a href={`https://wa.me/${c.wa}`} target="_blank" rel="noopener" class="text-paper hover:text-sun transition-colors">{c.phone}</a>
+                    ) : (
+                      <a href={`tel:${c.phone.replace(/\s/g, "")}`} class="text-paper hover:text-sun transition-colors">{c.phone}</a>
+                    )}
+                  </p>
+                )}
+              </div>
+            ))}
+        </div>
+      ))}
     </div>
 
     <div>

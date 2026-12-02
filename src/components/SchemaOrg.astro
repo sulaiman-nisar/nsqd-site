@@ -69,8 +69,8 @@ const dubaiOffice = {
   parentOrganization: { "@id": ORG_ID },
   url: site.url,
   image: `${site.url}/images/hero/apc-hero-poster.jpg`,
-  telephone: `+${site.whatsapp.projects}`,
-  email: site.emails.projects,
+  telephone: `+${site.offices[0].contacts[0].wa}`,
+  email: site.offices[0].contacts[0].email,
   priceRange: "$$-$$$",
   address: {
     "@type": "PostalAddress",
@@ -92,8 +92,8 @@ const capeTownOffice = {
   parentOrganization: { "@id": ORG_ID },
   url: site.url,
   image: `${site.url}/images/hero/apc-hero-poster.jpg`,
-  telephone: `+${site.whatsapp.quotes}`,
-  email: site.emails.quotes,
+  telephone: `+${site.offices[1].contacts[0].wa}`,
+  email: site.offices[1].contacts[0].email,
   priceRange: "$$-$$$",
   address: {
     "@type": "PostalAddress",

@@ -1,3 +1,12 @@
+// One person listed under an office in the footer. Typed loosely (string,
+// not the literal values) so an empty email/phone can be filtered out.
+export type OfficeContact = {
+  readonly name: string;
+  readonly email: string;
+  readonly phone: string;
+  readonly wa: string;
+};
+
 export const site = {
   name: "NSQD",
   longName: "Necessity Squared",
@@ -13,18 +22,31 @@ export const site = {
     linkedin: import.meta.env.PUBLIC_LINKEDIN_URL ?? "https://www.linkedin.com/company/nsqd",
   },
 
+  // Per-city contacts, in display order (first = the office's main contact,
+  // also used in that office's LocalBusiness schema). `wa` is the WhatsApp
+  // number in international format without "+". A contact with no email and
+  // no phone is not rendered, so a slot can sit here until details arrive.
   offices: [
     {
       city: "Dubai",
       area: "Jebel Ali",
       address: "Jebel Ali, Dubai, United Arab Emirates",
       country: "UAE",
+      contacts: [
+        { name: "Sulaiman", email: "sulaiman@nsqd.co", phone: "+971 55 147 6222", wa: "971551476222" },
+        { name: "Pranav", email: "pranav@nsqd.co", phone: "+971 50 275 3175", wa: "971502753175" },
+      ],
     },
     {
       city: "Cape Town",
       area: "Wynberg",
       address: "Wynberg 7800, Cape Town, South Africa",
       country: "South Africa",
+      contacts: [
+        { name: "Sulaiman", email: "sulaiman@nsqd.co", phone: "+27 68 613 8982", wa: "27686138982" },
+        // Not confirmed as a WhatsApp number, so it renders as a tel: link.
+        { name: "Nadia", email: "nadia@nsqd.co", phone: "+27 73 267 1557", wa: "" },
+      ],
     },
   ],
 

@@ -62,18 +62,33 @@ Two buyer paths:
 
 ## Where to find more
 
-- Website: https://nsqd.co
-- Case studies index: https://nsqd.co/#work
-- The Floor (production pipeline): https://nsqd.co/#floor
-- Capabilities (make-a-part): https://nsqd.co/#capabilities
-- FAQ: https://nsqd.co/#faq
-- For Saudi Arabia clients: https://nsqd.co/saudi-arabia/
-- For South African clients: https://nsqd.co/south-africa/
-- For UK and EU agencies: https://nsqd.co/uk/
-- Placement Bell (Nameless Ventures) case study: https://nsqd.co/work/nameless-placement-bell/
-- WD-40 Atlas rocket case study: https://nsqd.co/work/wd40-atlas-rocket/
-- DoubleTree blender bikes case study: https://nsqd.co/work/doubletree-blender-bikes/
-- Contact form: https://nsqd.co/#contact
+- [Website](https://nsqd.co/): home page
+- [Case studies](https://nsqd.co/#work): selected work index
+- [The Floor](https://nsqd.co/#floor): production pipeline
+- [Capabilities](https://nsqd.co/#capabilities): make-a-part services
+- [FAQ](https://nsqd.co/#faq)
+- [Contact form](https://nsqd.co/#contact)
+
+## Markets
+
+- [Saudi Arabia](https://nsqd.co/saudi-arabia/): built in Dubai, delivered and installed in-Kingdom
+- [South Africa](https://nsqd.co/south-africa/): Cape Town studio, nationwide install
+- [UK and EU agencies](https://nsqd.co/uk/): GCC production built locally in Dubai
+
+## Case studies
+
+- [The Placement Bell, Nameless Ventures](https://nsqd.co/work/nameless-placement-bell/): smart high striker for a JLT recruitment office
+- [WD-40 Atlas rocket, GDT Group](https://nsqd.co/work/wd40-atlas-rocket/): 2.5 m 3D-printed rocket replica for Big 5 Global
+- [1Rebel spin-and-win wheel](https://nsqd.co/work/1rebel-spin-wheel/): prize wheel for a fitness pop-up
+- [APC scale model, IDEX Display](https://nsqd.co/work/apc-scale-model/): SLA 3D-printed display model
+- [People & Co selected work](https://nsqd.co/work/people-and-co-union-day/): Union Day, Eid Al Etihad and NHM props
+- [NYU Abu Dhabi basketball trophy](https://nsqd.co/work/nyu-trophy/): yearly institutional award
+- [Graff bamboo fan kit](https://nsqd.co/work/graff/): brand activation kit
+- [DoubleTree blender bikes](https://nsqd.co/work/doubletree-blender-bikes/): two pedal-powered blender bikes
+
+## Policies
+
+- [Privacy](https://nsqd.co/privacy/)
 
 ## Reputation
 

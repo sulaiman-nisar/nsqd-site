@@ -19,5 +19,7 @@ export default defineConfig({
     tailwind({ applyBaseStyles: false }),
   ],
   prefetch: { defaultStrategy: "viewport" },
-  build: { inlineStylesheets: "auto" },
+  // The site CSS is ~11 KB, so inline it: PageSpeed flagged the two external
+  // stylesheets as render-blocking (~490 ms on mobile).
+  build: { inlineStylesheets: "always" },
 });

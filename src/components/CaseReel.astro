@@ -30,6 +30,7 @@ const { src, poster, duration, label, sound = true } = Astro.props;
       src={poster}
       alt=""
       loading="eager"
+      fetchpriority="high"
       decoding="async"
       class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-punch group-hover:scale-[1.03]"
     />

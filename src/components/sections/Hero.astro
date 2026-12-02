@@ -60,6 +60,9 @@ import { prefills } from "~/lib/whatsapp";
           poster="/images/hero/apc-hero-poster.jpg"
           aria-label="APC scale model, blueprint materializing into the fabricated piece"
         >
+          <!-- Phones get a 480p cut (1.4 MB vs 4.4 MB). Browsers that ignore
+               `media` on <source> fall back to the first one they can play. -->
+          <source src="/videos/apc-hero-480.mp4" type="video/mp4" media="(max-width: 767px)" />
           <source src="/videos/apc-hero.mp4" type="video/mp4" />
         </video>
         <img

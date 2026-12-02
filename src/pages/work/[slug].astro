@@ -55,6 +55,12 @@ const ogUrl = ogJpeg?.src;
 const reelPosterSrc = d.reel
   ? (d.reel.poster && resolveImage(d.reel.poster)) || heroImage
   : undefined;
+// Google cuts titles off at roughly 60 characters. Keep the full
+// "bespoke fabrication" form when it fits, otherwise fall back to a short one.
+const longTitle = `${d.client}: ${d.title}, bespoke fabrication by NSQD`;
+const pageTitle =
+  d.metaTitle ?? (longTitle.length <= 60 ? longTitle : `${d.client}: ${d.title} | NSQD`);
+
 const reelPoster = reelPosterSrc
   ? await getImage({ src: reelPosterSrc, format: "webp", width: 720, quality: 78 })
   : null;
@@ -63,7 +69,7 @@ const mdxComponents = { Stat, Pull, BuildShot, BuildPair };
 ---
 
 <BaseLayout
-  title={d.metaTitle ?? `${d.client}: ${d.title}, bespoke fabrication by NSQD`}
+  title={pageTitle}
   description={d.description ?? `${d.outcome} ${d.type} by NSQD, Dubai and Cape Town.`}
   pathname={`/work/${entry.slug}/`}
   ogImage={ogUrl}

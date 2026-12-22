@@ -14,6 +14,22 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
+  // Not secret (the addresses are public on the site). Kept here because a
+  // deploy removes plaintext variables that only exist in the dashboard.
+  // RESEND_API_KEY is a secret and stays in the Cloudflare dashboard.
+  "vars": {
+    "CONTACT_TO_PROJECTS": "sulaiman@nsqd.co",
+    "CONTACT_TO_QUOTES": "pranav@nsqd.co",
+    "CONTACT_FROM": "NSQD Site <noreply@nsqd.co>"
+  },
+  // Contact form: 5 sends a minute per visitor IP (worker.ts).
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   "observability": {
     "enabled": true
   }

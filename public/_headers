@@ -21,3 +21,18 @@
 
 /favicon.svg
   Cache-Control: public, max-age=604800
+
+# Security headers on every page and file.
+# - HSTS: browsers stick to https for a year. Apex + www only, NOT subdomains
+#   (the mail/cPanel subdomains live on another host).
+# - CSP: only our own files, plus Plausible for analytics. 'unsafe-inline' is
+#   needed because Astro inlines the CSS and several small scripts.
+# - The rest: no framing by other sites, no MIME sniffing, no camera/mic/location.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://plausible.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests

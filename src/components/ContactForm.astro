@@ -46,6 +46,7 @@ const select = `${line} cf-select appearance-none pr-7`;
         autocomplete="name"
         aria-describedby="cf-name-error"
         class={line}
+        maxlength="120"
         placeholder="Your name"
       />
       <p id="cf-name-error" class="cf-error" hidden></p>
@@ -60,6 +61,7 @@ const select = `${line} cf-select appearance-none pr-7`;
         autocomplete="email"
         aria-describedby="cf-email-error"
         class={line}
+        maxlength="254"
         placeholder="you@company.com"
       />
       <p id="cf-email-error" class="cf-error" hidden></p>
@@ -86,6 +88,7 @@ const select = `${line} cf-select appearance-none pr-7`;
         autocomplete="tel-national"
         inputmode="tel"
         class={line}
+        maxlength="30"
         placeholder="55 147 6222"
       />
     </div>
@@ -116,6 +119,7 @@ const select = `${line} cf-select appearance-none pr-7`;
       name="message"
       required
       rows="5"
+      maxlength="5000"
       aria-describedby="cf-message-error"
       class="cf-field bg-transparent border border-paper/45 rounded p-3 text-paper placeholder:text-mute focus:border-sun resize-y"
       placeholder="Tell us what you're making, when you need it, and where it lands."
@@ -225,6 +229,11 @@ const select = `${line} cf-select appearance-none pr-7`;
         body: new FormData(form),
         headers: { Accept: "application/json" },
       });
+      if (res.status === 429) {
+        status.textContent = "Too many tries. Give it a minute, or message us on WhatsApp.";
+        status.className = "text-paper text-sm";
+        return;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       status.textContent = "Got it. We'll be in touch.";
       status.className = "text-sun text-sm";

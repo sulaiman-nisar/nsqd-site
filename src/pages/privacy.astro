@@ -2,7 +2,7 @@
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import { site } from "~/lib/site";
 
-const updated = "19 October 2026";
+const updated = "22 December 2026";
 const contact = site.emails.projects;
 ---
 
@@ -29,7 +29,7 @@ const contact = site.emails.projects;
             Necessity Squared (NSQD) is the data controller for nsqd.co. We work
             out of Jebel Ali, Dubai, United Arab Emirates and Wynberg, Cape Town,
             South Africa. Questions about this policy go to
-            <a href={`mailto:${contact}`} class="text-sun hover:underline">{contact}</a>.
+            <a href={`mailto:${contact}`} class="text-sun underline underline-offset-4">{contact}</a>.
           </p>
         </div>
 
@@ -47,9 +47,25 @@ const contact = site.emails.projects;
           <h2 class="text-xl sm:text-2xl font-bold text-paper">Where it goes</h2>
           <p class="mt-3">
             Each submission is emailed to NSQD staff through Resend, our email
-            delivery provider, and lands in our inbox. The site itself keeps no
-            database of submissions. Resend handles the message only to deliver
-            it, under its own privacy policy.
+            delivery provider, and lands in our inbox with our email hosting
+            provider. The site itself keeps no database of submissions. Resend
+            handles the message only to deliver it, under its own privacy policy.
+          </p>
+          <p class="mt-3">
+            The site is hosted on Cloudflare. Like any web host, Cloudflare
+            processes your IP address and basic request details to deliver the
+            pages and keep the site secure.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Where your details are processed</h2>
+          <p class="mt-3">
+            We are based in the United Arab Emirates and South Africa, and the
+            providers above run servers in other countries, including the
+            United States and the European Union. Sending the form means your
+            details are processed in those places. We only use providers that
+            commit to protecting the data they handle for us.
           </p>
         </div>
 
@@ -57,7 +73,11 @@ const contact = site.emails.projects;
           <h2 class="text-xl sm:text-2xl font-bold text-paper">Why we use it and how long we keep it</h2>
           <p class="mt-3">
             We use your details to reply to you and, if the enquiry turns into a
-            job, to run that job. We keep the email while the enquiry or project
+            job, to run that job. Our legal basis is that you asked us to get
+            back to you, and that we have a legitimate interest in answering
+            enquiries and keeping records of the work we do. We don't add you
+            to a mailing list and we don't send marketing unless you ask for
+            it. We keep the email while the enquiry or project
             is live, then for as long as normal business records require. If you
             want it gone sooner, ask and we'll delete it.
           </p>
@@ -83,18 +103,30 @@ const contact = site.emails.projects;
 
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-paper">Cookies</h2>
-          <p class="mt-3">The site sets no tracking cookies.</p>
+          <p class="mt-3">
+            The site sets no cookies of its own and uses no advertising or
+            tracking cookies, which is why you see no cookie banner. Fonts and
+            video are served from nsqd.co, not from third parties.
+          </p>
         </div>
 
         <div>
           <h2 class="text-xl sm:text-2xl font-bold text-paper">Your rights</h2>
           <p class="mt-3">
-            This policy is written for UAE data protection law and South Africa's
-            Protection of Personal Information Act (POPIA). You can ask what we
-            hold about you, ask us to correct it, or ask us to delete it. Email
-            <a href={`mailto:${contact}`} class="text-sun hover:underline">{contact}</a>
-            and we'll confirm within 30 days. In South Africa you can also raise
-            a complaint with the Information Regulator.
+            Wherever you are, you can ask what we hold about you, ask us to
+            correct it, ask us to delete it, or object to how we use it. Email
+            <a href={`mailto:${contact}`} class="text-sun underline underline-offset-4">{contact}</a>
+            and we'll confirm within 30 days.
+          </p>
+          <p class="mt-3">
+            This policy is written with UAE data protection law, South Africa's
+            Protection of Personal Information Act (POPIA), the UK and EU GDPR
+            and Saudi Arabia's Personal Data Protection Law in mind. If you
+            think we've handled your details badly, tell us first so we can fix
+            it. You can also complain to your regulator: the Information
+            Regulator in South Africa, the Information Commissioner's Office in
+            the UK, your national data protection authority in the EU, or SDAIA
+            in Saudi Arabia.
           </p>
         </div>
 

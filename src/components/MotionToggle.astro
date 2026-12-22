@@ -1,0 +1,57 @@
+---
+// Pause / play control for everything that moves on its own: the hero video
+// loop, the Floor traveller dot (SMIL) and the capability mini-demos (CSS).
+// WCAG 2.2.2 wants a way to stop any motion that auto-starts and runs longer
+// than five seconds. One shared state: pressing any of these buttons pauses
+// all of it. The click handler and the state live in BaseLayout (delegated,
+// so it survives ClientRouter page swaps).
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<button type="button" data-motion-toggle class={`motion-toggle ${className}`}>
+  <svg class="motion-toggle-pause" width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1" y="0" width="3" height="10" /><rect x="6" y="0" width="3" height="10" /></svg>
+  <svg class="motion-toggle-play" width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 0l9 5-9 5z" /></svg>
+  <span data-motion-label>Pause motion</span>
+</button>
+
+<style is:global>
+  .motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 28px;
+    padding: 0.35rem 0.65rem;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: rgba(10, 10, 10, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 2px;
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+  .motion-toggle:hover {
+    border-color: var(--sun);
+    color: var(--sun);
+  }
+  .motion-toggle-play {
+    display: none;
+  }
+  html.motion-paused .motion-toggle-play {
+    display: block;
+  }
+  html.motion-paused .motion-toggle-pause {
+    display: none;
+  }
+  /* The one switch: freezes every CSS animation on the page. SMIL and the
+     hero video are paused from the script in BaseLayout. */
+  html.motion-paused *,
+  html.motion-paused *::before,
+  html.motion-paused *::after {
+    animation-play-state: paused !important;
+  }
+</style>

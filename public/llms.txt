@@ -89,6 +89,7 @@ Two buyer paths:
 ## Policies
 
 - [Privacy](https://nsqd.co/privacy/)
+- [Terms](https://nsqd.co/terms/)
 
 ## Reputation
 

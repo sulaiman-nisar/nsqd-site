@@ -4,6 +4,8 @@
 // See brief: laser hard-stop, stepper jitter, UV smooth decel, DTF physical inertia,
 // feTurbulence substrate textures, multi-stop radial hot spots, grain overlay, 0.3-0.5px blur.
 
+import MotionToggle from "~/components/MotionToggle.astro";
+
 const stages = [
   { name: "Vector file", note: "CAD/CAM" },
   { name: "Laser cut", note: "CO2 / fiber" },
@@ -93,8 +95,9 @@ const stages = [
         </g>
       </svg>
 
-      <div class="mt-6 font-spec text-mute text-sm">
-        CAD · laser · UV · 3D · assembly, all on one floor.
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 font-spec text-mute text-sm">
+        <span>CAD · laser · UV · 3D · assembly, all on one floor.</span>
+        <MotionToggle />
       </div>
     </div>
 
@@ -162,8 +165,9 @@ const stages = [
         </g>
       </svg>
 
-      <div class="mt-6 font-spec text-mute text-sm">
-        CAD · laser · UV · 3D · assembly, all on one floor.
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 font-spec text-mute text-sm">
+        <span>CAD · laser · UV · 3D · assembly, all on one floor.</span>
+        <MotionToggle />
       </div>
     </div>
   </div>

@@ -254,6 +254,37 @@ const plausibleDomain = site.plausibleDomain;
 
       // astro:page-load fires on first load and after every view transition.
       document.addEventListener("astro:page-load", initReveals);
+
+      // Pause / play for everything that moves on its own (MotionToggle.astro).
+      // One shared state for the whole visit: the hero video loop, SMIL
+      // animations (Floor traveller, capability demos) and, through the
+      // html.motion-paused class, every CSS animation.
+      let motionPaused = false;
+
+      function applyMotion() {
+        document.documentElement.classList.toggle("motion-paused", motionPaused);
+        document.querySelectorAll<HTMLVideoElement>("video.hero-video").forEach((v) => {
+          if (motionPaused) v.pause();
+          else if (v.getAttribute("src")) v.play().catch(() => {});
+        });
+        document.querySelectorAll<SVGSVGElement>("svg").forEach((svg) => {
+          if (typeof svg.pauseAnimations !== "function") return;
+          if (motionPaused) svg.pauseAnimations();
+          else svg.unpauseAnimations();
+        });
+        document.querySelectorAll("[data-motion-toggle]").forEach((btn) => {
+          const label = btn.querySelector("[data-motion-label]");
+          if (label) label.textContent = motionPaused ? "Play motion" : "Pause motion";
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!(e.target as Element | null)?.closest?.("[data-motion-toggle]")) return;
+        motionPaused = !motionPaused;
+        applyMotion();
+      });
+      // A page swap brings in fresh, running elements: re-apply the choice.
+      document.addEventListener("astro:page-load", applyMotion);
     </script>
   </body>
 </html>

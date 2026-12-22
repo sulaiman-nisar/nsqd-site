@@ -1,0 +1,139 @@
+---
+// DRAFT for legal review (22 Dec 2026). Not legal advice. Two things need
+// Sulaiman's lawyer before this goes live: the registered company name in
+// "Who we are" and the governing-law clause at the bottom.
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { site } from "~/lib/site";
+
+const updated = "22 December 2026";
+const contact = site.emails.projects;
+---
+
+<BaseLayout
+  title="Terms of use | NSQD"
+  description="The terms for using nsqd.co: who owns the work and brand names shown, why nothing here is a quote, and where the limits of the site's information sit."
+  pathname="/terms/"
+>
+  <section class="section border-b border-edge">
+    <div class="wrap max-w-3xl">
+      <p class="eyebrow">Terms</p>
+      <h1 class="mt-4 font-sans font-extrabold tracking-tightest text-paper leading-[0.95] text-[clamp(2.5rem,6vw,5rem)]">
+        Terms of use
+      </h1>
+      <p class="mt-7 text-paper/85 text-lg leading-relaxed">
+        Short version: this site shows what we make and how to reach us. It
+        isn't a shop, and nothing on it is a quote. The detail is below.
+      </p>
+
+      <div class="mt-12 space-y-10 text-paper/85 leading-relaxed">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Who we are</h2>
+          <p class="mt-3">
+            nsqd.co is run by Necessity Squared (NSQD), working out of Jebel
+            Ali, Dubai, United Arab Emirates and Wynberg, Cape Town, South
+            Africa. Questions about these terms go to
+            <a href={`mailto:${contact}`} class="text-sun underline underline-offset-4">{contact}</a>.
+            By using the site you agree to these terms.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Our content</h2>
+          <p class="mt-3">
+            The text, photos, video, drawings and design of this site belong to
+            NSQD unless we say otherwise. Look, link and share. Don't copy the
+            content into your own marketing or pass our work off as yours
+            without asking first.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Client names and brands</h2>
+          <p class="mt-3">
+            Client names, logos and trademarks that appear here belong to
+            their owners. We show them to describe work we built for those
+            clients or for their agencies. Naming a brand doesn't mean that
+            brand sponsors or endorses NSQD. If you own a mark shown here and
+            want it changed or removed, email us and we'll sort it out.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Photos, renders and film</h2>
+          <p class="mt-3">
+            Case study photos show the real builds. Some pictures have been
+            cleaned up, and some motion pieces, including the animation at the
+            top of the homepage, are computer generated. Design mockups are
+            labelled as mockups.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Nothing here is a quote</h2>
+          <p class="mt-3">
+            Lead times, capabilities, sizes and prices mentioned on the site
+            are examples from past jobs, not promises for yours. A job starts
+            when we send a written quote and you accept it. That quote and its
+            terms, including deposit, changes and cancellation, are what apply
+            to the work, not this page.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">General information, not advice</h2>
+          <p class="mt-3">
+            Our market pages talk about customs, tax, venue rules and
+            procurement in general terms. Rules change and every shipment and
+            contract is different. Treat that content as a starting point and
+            check your own case with a customs broker, tax adviser or lawyer.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Links and WhatsApp</h2>
+          <p class="mt-3">
+            The site links to WhatsApp, Instagram, LinkedIn and Google. Those
+            services run under their own terms and we aren't responsible for
+            them.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Liability</h2>
+          <p class="mt-3">
+            We keep the site accurate and running, but we provide it as it is,
+            with no guarantee that it is error free or always available. As far
+            as the law allows, NSQD is not liable for loss that comes from
+            relying on the site alone. Nothing here limits liability that the
+            law says can't be limited.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Privacy</h2>
+          <p class="mt-3">
+            How we handle the details you send us is covered in the
+            <a href="/privacy/" class="text-sun underline underline-offset-4">privacy policy</a>.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Governing law</h2>
+          <p class="mt-3">
+            These terms are governed by the laws of the United Arab Emirates as
+            applied in the Emirate of Dubai, and the courts of Dubai deal with
+            any dispute about the site.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-paper">Changes</h2>
+          <p class="mt-3">
+            If this page changes, the date below changes with it.
+          </p>
+          <p class="mt-3 font-spec text-sm text-mute">Last updated: {updated}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

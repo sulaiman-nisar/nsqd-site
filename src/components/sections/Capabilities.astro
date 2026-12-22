@@ -1,6 +1,7 @@
 ---
 import WhatsAppButton from "~/components/WhatsAppButton.astro";
 import CapabilityDemo from "~/components/CapabilityDemo.astro";
+import MotionToggle from "~/components/MotionToggle.astro";
 import BorderGlow from "~/components/BorderGlow.astro";
 import { prefills } from "~/lib/whatsapp";
 
@@ -31,6 +32,7 @@ const caps = [
         Each tile quotes directly. Click through and you're on WhatsApp with Pranav,
         already pre-filled with what you need.
       </p>
+      <MotionToggle class="mt-6" />
     </header>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">

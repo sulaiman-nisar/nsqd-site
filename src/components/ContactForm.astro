@@ -16,6 +16,13 @@ const countryCodes = [
   { code: "+39", flag: "IT", label: "Italy" },
   { code: "+34", flag: "ES", label: "Spain" },
 ];
+
+// Field borders sit at 45% white: about 4.5:1 on the ink floor, so the edge of
+// each field is visible (WCAG 1.4.11 needs 3:1; the old 10% edge was 1.2:1).
+// No focus:outline-none here on purpose: the global saffron :focus-visible ring
+// is the keyboard focus indicator.
+const line = "cf-field bg-transparent border-b border-paper/45 px-1 py-3 text-paper placeholder:text-mute focus:border-sun";
+const select = `${line} cf-select appearance-none pr-7`;
 ---
 
 <form
@@ -23,66 +30,75 @@ const countryCodes = [
   action="/api/contact"
   method="post"
   novalidate
+  data-astro-reload
   class="grid gap-5 max-w-2xl"
 >
+  <p class="font-spec text-mute text-sm">Everything is required except the phone number.</p>
+
   <div class="grid sm:grid-cols-2 gap-5">
-    <label class="grid gap-2">
-      <span class="eyebrow text-paper/70">Name</span>
+    <div class="grid gap-2 content-start">
+      <label for="cf-name" class="eyebrow text-paper/70">Name</label>
       <input
+        id="cf-name"
         type="text"
         name="name"
         required
         autocomplete="name"
-        class="bg-transparent border-b border-edge px-1 py-3 text-paper placeholder:text-mute focus:border-sun focus:outline-none"
+        aria-describedby="cf-name-error"
+        class={line}
         placeholder="Your name"
       />
-    </label>
-    <label class="grid gap-2">
-      <span class="eyebrow text-paper/70">Email</span>
+      <p id="cf-name-error" class="cf-error" hidden></p>
+    </div>
+    <div class="grid gap-2 content-start">
+      <label for="cf-email" class="eyebrow text-paper/70">Email</label>
       <input
+        id="cf-email"
         type="email"
         name="email"
         required
         autocomplete="email"
-        class="bg-transparent border-b border-edge px-1 py-3 text-paper placeholder:text-mute focus:border-sun focus:outline-none"
+        aria-describedby="cf-email-error"
+        class={line}
         placeholder="you@company.com"
       />
-    </label>
+      <p id="cf-email-error" class="cf-error" hidden></p>
+    </div>
   </div>
 
   <div class="grid sm:grid-cols-[140px_1fr] gap-5">
-    <label class="grid gap-2">
-      <span class="eyebrow text-paper/70">Country</span>
-      <select
-        name="country_code"
-        class="bg-transparent border-b border-edge px-1 py-3 text-paper focus:border-sun focus:outline-none appearance-none"
-      >
+    <div class="grid gap-2 content-start">
+      <label for="cf-country" class="eyebrow text-paper/70">Country code</label>
+      <select id="cf-country" name="country_code" autocomplete="tel-country-code" class={select}>
         {countryCodes.map((c) => (
-          <option value={c.code} selected={c.code === "+971"} class="bg-ink text-paper">
+          <option value={c.code} selected={c.code === "+971"} class="bg-ink text-paper" aria-label={`${c.label} ${c.code}`}>
             {c.code} {c.flag}
           </option>
         ))}
       </select>
-    </label>
-    <label class="grid gap-2">
-      <span class="eyebrow text-paper/70">Phone</span>
+    </div>
+    <div class="grid gap-2 content-start">
+      <label for="cf-phone" class="eyebrow text-paper/70">Phone <span class="text-mute normal-case tracking-normal font-normal">(optional)</span></label>
       <input
+        id="cf-phone"
         type="tel"
         name="phone"
         autocomplete="tel-national"
         inputmode="tel"
-        class="bg-transparent border-b border-edge px-1 py-3 text-paper placeholder:text-mute focus:border-sun focus:outline-none"
+        class={line}
         placeholder="55 147 6222"
       />
-    </label>
+    </div>
   </div>
 
-  <label class="grid gap-2">
-    <span class="eyebrow text-paper/70">Subject</span>
+  <div class="grid gap-2">
+    <label for="cf-subject" class="eyebrow text-paper/70">Subject</label>
     <select
+      id="cf-subject"
       name="subject"
       required
-      class="bg-transparent border-b border-edge px-1 py-3 text-paper focus:border-sun focus:outline-none appearance-none"
+      aria-describedby="cf-subject-error"
+      class={select}
     >
       <option value="" disabled selected class="bg-ink">Choose a topic…</option>
       <option value="new_project" class="bg-ink">New project</option>
@@ -90,18 +106,22 @@ const countryCodes = [
       <option value="partnership" class="bg-ink">Partnership</option>
       <option value="other" class="bg-ink">Other</option>
     </select>
-  </label>
+    <p id="cf-subject-error" class="cf-error" hidden></p>
+  </div>
 
-  <label class="grid gap-2">
-    <span class="eyebrow text-paper/70">Message</span>
+  <div class="grid gap-2">
+    <label for="cf-message" class="eyebrow text-paper/70">Message</label>
     <textarea
+      id="cf-message"
       name="message"
       required
       rows="5"
-      class="bg-transparent border border-edge rounded p-3 text-paper placeholder:text-mute focus:border-sun focus:outline-none resize-y"
+      aria-describedby="cf-message-error"
+      class="cf-field bg-transparent border border-paper/45 rounded p-3 text-paper placeholder:text-mute focus:border-sun resize-y"
       placeholder="Tell us what you're making, when you need it, and where it lands."
     ></textarea>
-  </label>
+    <p id="cf-message-error" class="cf-error" hidden></p>
+  </div>
 
   <!-- Honeypot: bots fill, humans don't see -->
   <label class="hidden" aria-hidden="true">
@@ -109,41 +129,116 @@ const countryCodes = [
     <input type="text" name="website" tabindex="-1" autocomplete="off" />
   </label>
 
-  <div class="flex items-center gap-4 pt-2">
+  <div class="flex flex-wrap items-center gap-4 pt-2">
     <button
       type="submit"
-      class="btn-ghost border-paper/30 hover:border-paper hover:bg-paper hover:text-ink"
+      class="btn-ghost border-paper/45 hover:border-paper hover:bg-paper hover:text-ink"
     >
       Send message
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
     <span id="contact-status" role="status" aria-live="polite" class="text-mute text-sm"></span>
   </div>
+
+  <p class="font-spec text-mute text-sm max-w-xl">
+    We use these details to reply to you and nothing else. The full detail is in
+    our <a href="/privacy/" class="text-paper underline underline-offset-4 hover:text-sun">privacy policy</a>.
+  </p>
 </form>
 
-<script>
-  const form = document.getElementById("contact-form") as HTMLFormElement | null;
-  const status = document.getElementById("contact-status");
-  if (form && status) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      status.textContent = "Sending…";
-      status.className = "text-mute text-sm";
-      const data = new FormData(form);
-      try {
-        const res = await fetch(form.action, {
-          method: "POST",
-          body: data,
-          headers: { Accept: "application/json" },
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        status.textContent = "Got it. We'll be in touch.";
-        status.className = "text-sun text-sm";
-        form.reset();
-      } catch (err) {
-        status.textContent = "Something broke. Try WhatsApp instead.";
-        status.className = "text-paper text-sm";
-      }
-    });
+<style>
+  /* Chevron so the dropdowns read as dropdowns (appearance-none strips it). */
+  .cf-select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='white' stroke-width='1.6'><path d='M1 1.5l5 5 5-5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.4rem center;
   }
+  .cf-field[aria-invalid="true"] {
+    border-color: #ff8a7a;
+  }
+  .cf-error {
+    color: #ff8a7a; /* 8.6:1 on ink */
+    font-size: 0.875rem;
+  }
+</style>
+
+<script>
+  // Delegated to document so the handler survives ClientRouter page swaps
+  // (a per-element listener dies when the form is re-rendered, and the form
+  // would then post natively and show raw JSON). Capture phase plus
+  // data-astro-reload on the form: ClientRouter also listens for submit on
+  // document and would otherwise navigate to /api/contact before we run.
+  const MESSAGES: Record<string, { empty: string; bad?: string }> = {
+    name: { empty: "Add your name." },
+    email: { empty: "Add your email address.", bad: "That email doesn't look right. Check it and try again." },
+    subject: { empty: "Pick a topic." },
+    message: { empty: "Tell us what you need." },
+  };
+
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  function setError(field: Field, text: string) {
+    const box = document.getElementById(`${field.id}-error`);
+    if (text) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+    if (box) {
+      box.textContent = text;
+      box.hidden = !text;
+    }
+  }
+
+  function check(field: Field): string {
+    const rule = MESSAGES[field.name];
+    if (!rule) return "";
+    const value = field.value.trim();
+    if (!value) return rule.empty;
+    if (field.name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return rule.bad ?? "";
+    return "";
+  }
+
+  document.addEventListener("submit", async (e) => {
+    const form = e.target as HTMLFormElement | null;
+    if (!form || form.id !== "contact-form") return;
+    e.preventDefault();
+    const status = document.getElementById("contact-status");
+    if (!status) return;
+
+    const fields = Array.from(form.querySelectorAll<Field>("[name]")).filter((f) => f.name in MESSAGES);
+    let firstBad: Field | null = null;
+    for (const field of fields) {
+      const problem = check(field);
+      setError(field, problem);
+      if (problem && !firstBad) firstBad = field;
+    }
+    if (firstBad) {
+      status.textContent = "Not sent yet. Fix the fields marked above.";
+      status.className = "text-paper text-sm";
+      firstBad.focus();
+      return;
+    }
+
+    status.textContent = "Sending…";
+    status.className = "text-mute text-sm";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      status.textContent = "Got it. We'll be in touch.";
+      status.className = "text-sun text-sm";
+      form.reset();
+    } catch (err) {
+      status.textContent = "That didn't send. Try again, or message us on WhatsApp.";
+      status.className = "text-paper text-sm";
+    }
+  }, true);
+
+  // Clear a field's error as soon as it is fixed.
+  document.addEventListener("input", (e) => {
+    const field = e.target as Field | null;
+    if (!field?.closest?.("#contact-form") || field.getAttribute("aria-invalid") !== "true") return;
+    if (!check(field)) setError(field, "");
+  });
 </script>

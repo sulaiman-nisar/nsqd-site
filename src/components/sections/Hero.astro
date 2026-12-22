@@ -1,5 +1,6 @@
 ---
 import WhatsAppButton from "~/components/WhatsAppButton.astro";
+import MotionToggle from "~/components/MotionToggle.astro";
 import { prefills } from "~/lib/whatsapp";
 ---
 
@@ -88,6 +89,8 @@ import { prefills } from "~/lib/whatsapp";
       <svg class="absolute top-0 right-0 text-sun/60 z-10" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><path d="M16 0h6v6"/></svg>
       <svg class="absolute bottom-0 left-0 text-sun/60 z-10" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 16v6h6"/></svg>
       <svg class="absolute bottom-0 right-0 text-sun/60 z-10" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><path d="M22 16v6h-6"/></svg>
+      <!-- Pause control for the loop (hidden under reduced motion: no video plays). -->
+      <MotionToggle class="hero-motion-toggle absolute bottom-3 right-3 z-10" />
     </div>
 
     <style>
@@ -97,6 +100,7 @@ import { prefills } from "~/lib/whatsapp";
       @media (prefers-reduced-motion: reduce) {
         .hero-video { display: none; }
         .hero-video-fallback { display: block; }
+        .hero-motion-toggle { display: none; }
       }
     </style>
   </div>
